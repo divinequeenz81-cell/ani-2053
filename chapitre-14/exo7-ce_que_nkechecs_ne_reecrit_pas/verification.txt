@@ -1,0 +1,46 @@
+﻿commit : 860e9d7f1
+
+Les modules composés :
+- NKCanvas : gestion de l'application, du dessin et du texte.
+- NKGui : types et fonctions graphiques.
+- NKEvent : gestion des événements clavier.
+- NKAudio : gestion audio.
+- NKLogger : journalisation.
+- NKContainers : structures de données.
+- NKCore : types fondamentaux.
+- NKWindow : gestion des fenêtres.
+
+La commande :
+git grep -n -E 'NkTexteLargeur|NkTexteDansBoite|NkTexte\(|NkGuiRectContains|NkDansRect' -- Applications/NkEchecs Kernel/Runtime/NKCanvas Kernel/Runtime/NKGui
+
+Ce que j'ai comparé :
+
+1. MesurerW
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:26-27
+Compare avec :
+Kernel/Runtime/NKCanvas/src/NKCanvas/App/NkCanvasTexte.h:48-50
+Résultat : MesurerW délègue à NkTexteLargeur. Le calcul de largeur et la gestion des pointeurs nuls sont fournis par NKCanvas.
+
+2. Texte
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:29-31
+Compare avec :
+Kernel/Runtime/NKCanvas/src/NKCanvas/App/NkCanvasTexte.h:60-65
+Résultat : Texte délègue à NkTexte. NKCanvas réalise les vérifications nécessaires et transmet le texte au système de dessin.
+
+3. TexteDansBoite
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:33-35
+Compare avec :
+Kernel/Runtime/NKCanvas/src/NKCanvas/App/NkCanvasTexte.h:82-89
+Résultat : TexteDansBoite délègue à NkTexteDansBoite. NKCanvas réalise le positionnement du texte dans la boîte.
+
+4. NkDansRect
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:38-40
+Compare avec :
+Kernel/Runtime/NKGui/src/NKGui/Core/NkGuiTypes.h:337-339
+Résultat : les deux fonctions vérifient si un point appartient à un rectangle avec les mêmes limites : x et y supérieurs ou égaux au début du rectangle, mais strictement inférieurs à sa limite opposée. NkVec2 et NkVec2f désignent ici le même type.
+
+Ce que NkEchecs réécrit :
+Applications/NkEchecs/src/Echecs/NkEchecsEcran.cpp:38-40 : NkDansRect réimplémente le comportement de NkGuiRectContains, déjà fourni par NKGui aux lignes 337-339 de NkGuiTypes.h.
+
+Mon verdict :
+TIENT_AVEC_RESERVE — les trois fonctions de texte délèguent correctement à NKCanvas, mais NkDansRect reproduit une fonctionnalité géométrique déjà fournie par NKGui.
