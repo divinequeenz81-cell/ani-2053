@@ -1,0 +1,10 @@
+﻿commit : 860e9d7f1
+
+Ce que le banc vérifie déjà :
+Le banc existant vérifie l'initialisation du jeu, les prises obligatoires, les rafles maximales, les prises arrière des pions, les déplacements des pions, les déplacements des dames, la promotion et la défaite d'un camp sans coup légal. Il vérifie également une partie jouée avec une limite de 400 tours.
+
+Ce que mon test ajoute :
+Mon test joue une partie complète en choisissant le premier coup légal à chaque tour, avec une limite de 1000 coups. Il vérifie qu'aucun coup n'est refusé, que la partie se termine, que le camp qui doit jouer n'a plus de coup légal et que le gagnant est correct. Il rejoue ensuite une deuxième partie et compare le nombre de coups, les pièces restantes et le gagnant pour vérifier la reproductibilité.
+
+Ce qu'il ne protège pas :
+Ce test ne vérifie pas toutes les positions possibles ni toutes les combinaisons de coups. Il ne compare pas intégralement les deux damiers finaux et ne garantit pas l'absence de défauts dans l'interface graphique ou dans toutes les situations possibles du jeu.
