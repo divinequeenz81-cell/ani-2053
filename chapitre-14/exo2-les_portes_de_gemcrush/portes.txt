@@ -1,0 +1,13 @@
+﻿commit : 860e9d7f1
+Minutes : non chronométrées
+
+Le fichier de projet : Applications/Gemcrush/GemCrush.jenga
+Le main : Applications/Gemcrush/src/main.cpp
+Les en-têtes : Applications/Gemcrush/src/Gemcrush et Applications/Gemcrush/src/Gemcrush/Ui
+Les tests : aucun fichier ou dossier de tests séparé. main.cpp contient une fonction RunSelfTest() regroupant huit cas de test. Leur exécution n'a pas encore été vérifiée.
+Le rapport règles/glue : 3568 / 3763
+
+Ce que je sais : GemCrush est un jeu développé en C++17 avec le moteur Nkentseu. Son architecture sépare la logique du jeu (gemmes, plateau, alignements et niveaux) de l'interface (dessin, audio, HUD et écrans). Le point d'entrée main.cpp coordonne l'initialisation, les entrées du joueur, les règles et l'affichage. Le projet déclare plusieurs plateformes cibles, notamment Windows, Linux, macOS, Android, iOS, HarmonyOS et Web.
+
+Ce que j'ignore encore : Je n'ai pas vérifié la compilation et l'exécution du jeu sur toutes les plateformes déclarées. Je n'ai pas non plus exécuté les huit cas de RunSelfTest() pour confirmer leur réussite.
+
